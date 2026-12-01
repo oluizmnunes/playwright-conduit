@@ -40,7 +40,7 @@ export async function ensureUser(request: APIRequestContext, user: TestUser) {
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const loginResponse = await loginUser(request, user);
     if (loginResponse.ok()) {
-      return;
+      return (await loginResponse.json()).user.token as string;
     }
 
     const registerResponse = await request.post(`${apiUrl}/users`, {
@@ -53,7 +53,7 @@ export async function ensureUser(request: APIRequestContext, user: TestUser) {
 
     const verifyResponse = await loginUser(request, user);
     if (verifyResponse.ok()) {
-      return;
+      return (await verifyResponse.json()).user.token as string;
     }
 
     if (attempt === maxAttempts) {
@@ -62,4 +62,6 @@ export async function ensureUser(request: APIRequestContext, user: TestUser) {
 
     await new Promise((resolve) => setTimeout(resolve, 300 * attempt));
   }
+
+  throw new Error(`Could not sign in ${user.email}`);
 }

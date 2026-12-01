@@ -45,12 +45,17 @@ export default defineConfig({
     },
 
     {
+      name: "api",
+      testDir: "./tests/api",
+    },
+
+    {
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
         storageState: "./playwright/.auth/user.json",
       },
-      testIgnore: /login\.spec\.ts/,
+      testIgnore: [/login\.spec\.ts/, /\/api\//],
       dependencies: ["setup"],
     },
 

@@ -23,10 +23,34 @@ test.describe('Articles API', () => {
       },
     });
     expect(createResponse.status()).toBe(201);
+
     const slug = (await createResponse.json()).article.slug;
 
     const getResponse = await request.get(`${apiUrl}/articles/${slug}`, { headers: auth });
+
     expect(getResponse.status()).toBe(200);
     expect((await getResponse.json()).article.title).toBe(title);
+
+    const updatedTitle = `${title} updated`;
+    const updateResponse = await request.put(`${apiUrl}/articles/${slug}`, {
+      headers: auth,
+      data: {
+        article: { title: updatedTitle },
+      },
+    });
+    expect(updateResponse.ok()).toBeTruthy();
+
+    const updated = (await updateResponse.json()).article;
+
+    expect(updated.title).toBe(updatedTitle);
+
+    const deleteResponse = await request.delete(`${apiUrl}/articles/${updated.slug}`, {
+      headers: auth,
+    });
+    expect(deleteResponse.status()).toBe(204);
+
+    const missingResponse = await request.get(`${apiUrl}/articles/${updated.slug}`, { headers: auth });
+    
+    expect(missingResponse.status()).toBe(404);
   });
 });

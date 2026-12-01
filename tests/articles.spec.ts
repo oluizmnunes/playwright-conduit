@@ -41,7 +41,7 @@ test.describe('Articles', () => {
       await expect(page.getByRole('heading', { name: article.title, level: 1 })).not.toBeVisible();
     });
 
-    test('author can edit an article', async ( {page} ) => {
+    test('author can edit an article', async ( { page } ) => {
       const editorPage = new EditorPage(page);
       const article = await createArticle(page);
       const updatedArticle = {

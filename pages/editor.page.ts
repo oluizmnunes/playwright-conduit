@@ -1,5 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
+import { step } from '../helpers/step-decorator';
 
 export type Article = {
     title: string;
@@ -27,6 +28,7 @@ export class EditorPage {
         await this.page.goto('/editor');
     }
 
+    @step
     async fillArticleFields({title, about, content, tags}: Article) {
         await this.articleTitleInput.fill(title);
         await this.articleAboutInput.fill(about);
@@ -38,12 +40,14 @@ export class EditorPage {
         }
     }
 
+    @step
     async publishArticle({title, about, content, tags}: Article) {
         await this.goto();
         await this.fillArticleFields({title, about, content, tags});
         await this.publishArticleButton.click();
     }
 
+    @step
     async expectTags(tags: string[]) {
         const tagList = this.page.locator('.tag-list .tag-pill');
 
@@ -52,6 +56,7 @@ export class EditorPage {
         }
     }
 
+    @step
     async expectDraftKept(article: Article) {
         await expect(this.page.locator('.error-messages')).toContainText('Unable to connect. Please check your internet connection.');
         await expect(this.articleTitleInput).toHaveValue(article.title);

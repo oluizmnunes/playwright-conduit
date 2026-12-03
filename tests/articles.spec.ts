@@ -8,7 +8,6 @@ test.describe('Articles', () => {
   test.describe('valid article', () => {
     test('user can create a new article and it is visible on the Global Feed', async ({ page }) => {
       const editorPage = new EditorPage(page);
-
       const article = {
         title: faker.lorem.sentence( { min: 2, max: 3 }),
         about: 'Auto-waiting',
@@ -16,10 +15,7 @@ test.describe('Articles', () => {
         tags: ['Visible', 'Stable', 'Receives Events', 'Enable', 'Editable'],
       };
 
-      await page.goto('/');
-      await page.getByRole('link', { name: 'New Article' }).click();
-      await editorPage.fillArticleFields(article);
-      await page.getByRole('button', { name: 'Publish Article' }).click();
+      await editorPage.publishArticle(article);
 
       await expect(page.getByRole('heading', { name: article.title, level: 1 })).toBeVisible();
     });

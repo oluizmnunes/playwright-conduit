@@ -47,6 +47,7 @@ export default defineConfig({
     {
       name: "api",
       testDir: "./tests/api",
+      dependencies: ["chromium"], // avoid dropped API connection by running after the signed-in UI tests have reused the token
     },
 
     {

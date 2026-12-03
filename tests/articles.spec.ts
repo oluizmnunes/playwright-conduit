@@ -275,7 +275,7 @@ test.describe('Articles', () => {
   });
 
   test.describe('slow network', () => {
-    test('disables publish while the article request is in flight', async ({ page }) => {
+    test('disables Publish Article button while the article POST request is in flight', async ({ page }) => {
       const editorPage = new EditorPage(page);
       const article = {
         title: faker.lorem.sentence({ min: 2, max: 3 }),
@@ -283,31 +283,41 @@ test.describe('Articles', () => {
         content: 'A second click should not publish again.',
         tags: [],
       };
-      let posts = 0;
+      let posts = 0; // count the number of POST requests to the server
 
       await editorPage.goto();
       await editorPage.fillArticleFields(article);
-      const published = page.waitForResponse((response) =>
-        response.request().method() === 'POST' &&
-        response.url() === 'https://api.realworld.show/api/articles'
-      );
-      await page.route('https://api.realworld.show/api/articles', async (route) => {
-        if (route.request().method() !== 'POST') {
-          return route.continue();
-        }
 
-        posts += 1;
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        return route.continue();
+      let published: Promise<unknown>;
+      await test.step('delay the article POST request', async () => {
+        published = page.waitForResponse((response) =>
+          response.request().method() === 'POST' &&
+          response.url() === 'https://api.realworld.show/api/articles'
+        );
+        await page.route('https://api.realworld.show/api/articles', async (route) => {
+          if (route.request().method() !== 'POST') {
+            return route.continue(); // allow other requests
+          }
+
+          posts += 1;
+          await new Promise((resolve) => setTimeout(resolve, 1000)); // delay request for 1s
+          return route.continue(); // then allow it to reach to the server
+        });
       });
 
-      await editorPage.publishArticleButton.click();
-      await expect(editorPage.publishArticleButton).toBeDisabled();
-      await editorPage.publishArticleButton.click({ force: true });
+      await test.step('click Publish Article and expect the button to be disabled', async () => {
+        await editorPage.publishArticleButton.click();
+        await expect(editorPage.publishArticleButton).toBeDisabled();
+      });
 
-      expect(posts).toBe(1);
+      await test.step('click publish again while the request is in flight', async () => {
+        await editorPage.publishArticleButton.click({ force: true });
+        expect(posts).toBe(1);
+      });
 
-      await published;
+      await test.step('the article request reaches to the server', async () => {
+        await published;
+      });
     });
   });
 });

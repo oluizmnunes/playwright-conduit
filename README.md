@@ -37,6 +37,7 @@ The [Allure report](https://oluizmnunes.github.io/playwright-conduit/) is the la
 | 12 | Resilience | Mocked | Update returns 500 | The edited draft is kept and a retry can succeed |
 | 13 | Resilience | Mocked | Click publish again while the request is in flight | Only one article is posted |
 | 14 | Happy path | Live | Create, read, update, and delete an article through the API | The app cannot publish or remove an article without these calls |
+| 15 | Negative | Live | Another user tries to update and delete an article through the API | A second account cannot change or remove the article |
 
 ## Approach
 

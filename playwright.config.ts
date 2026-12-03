@@ -45,12 +45,6 @@ export default defineConfig({
     },
 
     {
-      name: "api",
-      testDir: "./tests/api",
-      dependencies: ["chromium"], // avoid dropped API connection by running after the signed-in UI tests have reused the token
-    },
-
-    {
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
@@ -69,6 +63,12 @@ export default defineConfig({
       // "setup" project signs in once and saves the token. Article tests reuse it.
       // login.spec.ts signs in again and replaces that token, so it runs last.
       dependencies: ["chromium"],
+    },
+
+    {
+      name: "api",
+      testDir: "./tests/api",
+      dependencies: ["chromium"], // avoid dropped API connection by running after the signed-in UI tests have reused the token
     }
 
     /* Test against mobile viewports. */

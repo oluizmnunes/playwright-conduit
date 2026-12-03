@@ -68,6 +68,7 @@ export default defineConfig({
     {
       name: "api",
       testDir: "./tests/api",
+      dependencies: ["chromium"], // API logins replace the saved editor token, so this runs after the signed-in UI tests
     }
 
     /* Test against mobile viewports. */

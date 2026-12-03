@@ -11,7 +11,7 @@ E2E and API tests for the [RealWorld demo app](https://demo.realworld.show/) and
 | Auth | UI | In progress |
 | Articles | UI | Done |
 | Comments | UI | In progress |
-| API | API | Done |
+| API | API | In progress |
 
 ## Reports
 

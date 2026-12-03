@@ -22,7 +22,6 @@ test.describe('Articles', () => {
 
     test('user can delete a new article and it is removed from the Global Feed', async ({ page }) => {
       const editorPage = new EditorPage(page);
-
       const article = {
         title: faker.lorem.sentence( { min: 2, max: 3 }),
         about: 'Trace viewer',

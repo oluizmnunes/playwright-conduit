@@ -33,6 +33,7 @@ test.describe('API - Articles', () => {
           },
         });
         expect(createResponse.status()).toBe(201);
+        
         return (await createResponse.json()).article;
       });
 

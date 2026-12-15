@@ -39,6 +39,12 @@ The [Allure report](https://oluizmnunes.github.io/playwright-conduit/) is the la
 | 14 | Happy path | Live | Create, read, update, and delete an article through the API | The app cannot publish or remove an article without these calls |
 | 15 | Negative | Live | Another user tries to update and delete an article through the API | A second account cannot change or remove the article |
 
+## Comment scenarios
+
+| # | Type | API | Scenario | Why it matters |
+|---|------|-----|----------|----------------|
+| 1 | Negative | Live | An anonymous visitor tries to post a comment through the API | A request with no token cannot store a comment |
+
 ## Approach
 
 Conduit is a single-page application. A page object still fits: a page is a route or screen, not a file the server returns. URL views are treated as pages. The header, navigation, and footer that stay on every screen are treated as components.

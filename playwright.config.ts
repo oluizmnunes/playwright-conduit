@@ -61,14 +61,17 @@ export default defineConfig({
       },
       testMatch: /login\.spec\.ts/,
       // "setup" project signs in once and saves the token. Article tests reuse it.
-      // login.spec.ts signs in again and replaces that token, so it runs last.
+      // login.spec.ts signs in again and replaces that token, so it runs after the article tests.
       dependencies: ["chromium"],
     },
 
     {
       name: "api",
       testDir: "./tests/api",
-      dependencies: ["chromium"], // API logins replace the saved editor token, so this runs after the signed-in UI tests
+      // A login on the shared API connection replaces the previous token.
+      // Run after the guest sign-in, and one test at a time.
+      workers: 1,
+      dependencies: ["chromium-guest"],
     }
 
     /* Test against mobile viewports. */

@@ -6,18 +6,18 @@ const apiUrl = 'https://api.realworld.show/api';
 
 test.describe('API - Articles', () => {
   test('another user cannot update or delete an article', async ({ playwright }) => {
-    const authorRequest = await playwright.request.newContext();
-    const otherRequest = await playwright.request.newContext();
+    const authorRequest = await playwright.request.newContext({
+      extraHTTPHeaders: { Connection: 'close' }, // close the connection after the request is made
+    });
+    const otherRequest = await playwright.request.newContext({
+      extraHTTPHeaders: { Connection: 'close' },
+    });
 
     try {
       const authorToken = await test.step('sign in the author', async () => {
         return ensureUser(authorRequest, createLoginUser());
       });
       const authorAuth = { Authorization: `Token ${authorToken}` };
-      const otherToken = await test.step('sign in another user', async () => {
-        return ensureUser(otherRequest, createLoginUser());
-      });
-      const otherAuth = { Authorization: `Token ${otherToken}` };
 
       const title = faker.lorem.sentence( { min: 2, max: 3 } );
       const created = await test.step('author creates an article', async () => {
@@ -36,6 +36,11 @@ test.describe('API - Articles', () => {
         
         return (await createResponse.json()).article;
       });
+
+      const otherToken = await test.step('sign in another user', async () => {
+        return ensureUser(otherRequest, createLoginUser());
+      });
+      const otherAuth = { Authorization: `Token ${otherToken}` };
 
       await test.step('another user cannot update the article', async () => {
         const updateResponse = await otherRequest.put(`${apiUrl}/articles/${created.slug}`, {

@@ -6,8 +6,12 @@ const apiUrl = 'https://api.realworld.show/api';
 
 test.describe('API - Comments', () => {
   test('anonymous visitor cannot comment', async ({ playwright }) => {
-    const authorRequest = await playwright.request.newContext();
-    const visitorRequest = await playwright.request.newContext();
+    const authorRequest = await playwright.request.newContext({
+      extraHTTPHeaders: { Connection: 'close' }, // close the connection after the request is made
+    });
+    const visitorRequest = await playwright.request.newContext({
+      extraHTTPHeaders: { Connection: 'close' },
+    });
 
     try {
       const authorToken = await test.step('sign in the author', async () => {
@@ -60,8 +64,12 @@ test.describe('API - Comments', () => {
   });
 
   test('another user cannot delete a comment', async ({ playwright }) => {
-    const authorRequest = await playwright.request.newContext();
-    const otherRequest = await playwright.request.newContext();
+    const authorRequest = await playwright.request.newContext({
+      extraHTTPHeaders: { Connection: 'close' },
+    });
+    const otherRequest = await playwright.request.newContext({
+      extraHTTPHeaders: { Connection: 'close' },
+    });
 
     try {
       const authorToken = await test.step('sign in the author', async () => {

@@ -8,7 +8,7 @@ E2E and API tests for the [RealWorld demo app](https://demo.realworld.show/) and
 
 | Area | Type | Status |
 |------|------|--------|
-| Auth | UI | In progress |
+| Auth | UI | Done |
 | Articles | UI | Done |
 | Comments | UI | In progress |
 | API | API | In progress |
@@ -36,8 +36,7 @@ The [Allure report](https://oluizmnunes.github.io/playwright-conduit/) is the la
 | 11 | Resilience | Mocked | Publish returns 500 | The draft is kept and a retry can succeed |
 | 12 | Resilience | Mocked | Update returns 500 | The edited draft is kept and a retry can succeed |
 | 13 | Resilience | Mocked | Click publish again while the request is in flight | Only one article is posted |
-| 14 | Happy path | Live | Create, read, update, and delete an article through the API | The app cannot publish or remove an article without these calls |
-| 15 | Negative | Live | Another user tries to update and delete an article through the API | A second account cannot change or remove the article |
+| 14 | Negative | Live | Another user tries to update and delete an article through the API | A second account cannot change or remove the article |
 
 ## Comment scenarios
 

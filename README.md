@@ -1,6 +1,6 @@
 # RealWorld (Conduit) – Playwright + TypeScript
 
-> 🚧 **Work in progress.** Tests are being added step by step, and the code will be refactored in later commits.
+> 🚧 **Work in progress.** Auth, articles, and the critical API checks are in place. A comment posted through the UI is still to be added.
 
 E2E and API tests for the [RealWorld demo app](https://demo.realworld.show/) and its [API](https://node-express-conduit.appspot.com/).
 
@@ -42,15 +42,19 @@ The [Allure report](https://oluizmnunes.github.io/playwright-conduit/) is the la
 
 | # | Type | API | Scenario | Why it matters |
 |---|------|-----|----------|----------------|
-| 1 | Negative | Live | An anonymous visitor tries to post a comment through the API | A request with no token cannot store a comment |
+| 1 | Negative | Live | An anonymous visitor tries to post a comment through the API | A signed-out user cannot comment |
+| 2 | Negative | Live | Another user tries to delete a comment through the API | A second account cannot remove the comment |
 
 ## Approach
 
 Conduit is a single-page application. A page object still fits: a page is a route or screen, not a file the server returns. URL views are treated as pages. The header, navigation, and footer that stay on every screen are treated as components.
 
 - Page objects in `pages/` hold the locators and actions for the login and editor screens.
+- Projects run in this order: `setup`, `chromium`, `chromium-guest`, then `api`. Each one starts after the project it depends on has finished.
 - Article tests share one signed-in session. The setup project saves it to `playwright/.auth/user.json`, and the `chromium` project loads that state.
 - Login tests stay signed out. Each one creates its own user and signs in through the UI, after the article tests, so a new login does not replace the saved token.
+- API tests cover only the checks the UI cannot make: a second account cannot change an article or a comment, and a request with no token cannot post a comment. They run after the guest sign-in, one at a time.
+- Each API call sends `Connection: close`. This demo API keeps the connection open and treats the next call as the user who last signed in on it. Closing the connection makes the token in the request the one that counts.
 
 ## Run
 

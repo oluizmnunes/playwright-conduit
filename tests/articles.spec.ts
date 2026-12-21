@@ -1,13 +1,11 @@
-import { test, expect } from '@playwright/test';
-import { EditorPage } from '../pages/editor.page';
+import { test, expect } from '../fixtures/editor';
 import { faker } from '@faker-js/faker';
 import { createArticle } from '../helpers/articles';
 import { editorUser } from '../helpers/ensure-user';
 
 test.describe('Articles', () => {
   test.describe('valid article', () => {
-    test('user can create a new article and it is visible on the Global Feed', async ({ page }) => {
-      const editorPage = new EditorPage(page);
+    test('user can create a new article and it is visible on the Global Feed', async ({ page, editorPage }) => {
       const article = {
         title: faker.lorem.sentence( { min: 2, max: 3 }),
         about: 'Auto-waiting',
@@ -20,8 +18,7 @@ test.describe('Articles', () => {
       await expect(page.getByRole('heading', { name: article.title, level: 1 })).toBeVisible();
     });
 
-    test('user can delete a new article and it is removed from the Global Feed', async ({ page }) => {
-      const editorPage = new EditorPage(page);
+    test('user can delete a new article and it is removed from the Global Feed', async ({ page, editorPage }) => {
       const article = {
         title: faker.lorem.sentence( { min: 2, max: 3 }),
         about: 'Trace viewer',
@@ -36,8 +33,7 @@ test.describe('Articles', () => {
       await expect(page.getByRole('heading', { name: article.title, level: 1 })).not.toBeVisible();
     });
 
-    test('author can edit an article', async ( { page } ) => {
-      const editorPage = new EditorPage(page);
+    test('author can edit an article', async ( { page, editorPage } ) => {
       const article = await createArticle(page);
       const updatedArticle = {
         title: article.title + ' Updated',
@@ -79,9 +75,7 @@ test.describe('Articles', () => {
       await editorPage.expectTags(updatedArticle.tags);
     });
 
-    test('article body is rendered as markdown', async ( {page} ) => {
-      const editorPage = new EditorPage(page);
-
+    test('article body is rendered as markdown', async ( {page, editorPage} ) => {
       const article = {
         title: faker.lorem.sentence( { min: 2, max: 3 }),
         about: 'Markdown',
@@ -136,9 +130,7 @@ test.describe('Articles', () => {
   });
 
   test.describe('invalid article', () => {
-    test('should show a validation error when the article title is empty', async ( {page} ) => {
-      const editorPage = new EditorPage(page);
-
+    test('should show a validation error when the article title is empty', async ( {page, editorPage} ) => {
       const article = {
         title: '',
         about: 'Fixtures',
@@ -151,8 +143,7 @@ test.describe('Articles', () => {
       await expect(page.getByText('title can\'t be blank')).toBeVisible();
     });
 
-    test('should show a validation error when a tag is too long', async ( {page} ) => {
-      const editorPage = new EditorPage(page);
+    test('should show a validation error when a tag is too long', async ( {page, editorPage} ) => {
       const article = {
         title: faker.lorem.sentence( { min: 2, max: 3 }),
         about: 'Tags',
@@ -165,8 +156,7 @@ test.describe('Articles', () => {
       await expect(page.getByText('body tagList is an optional list of less than 10 strings of less than 20 chars')).toBeVisible();
     });
 
-    test('should show validation errors when fields are empty', async ( {page} ) => {
-      const editorPage = new EditorPage(page);
+    test('should show validation errors when fields are empty', async ( {page, editorPage} ) => {
       const article = {
         title: '',
         about: '',
@@ -181,8 +171,7 @@ test.describe('Articles', () => {
       await expect(page.getByText('body can\'t be blank')).toBeVisible();
     });
 
-    test('should show a validation error when title is too long', async ( {page} ) => {
-      const editorPage = new EditorPage(page);
+    test('should show a validation error when title is too long', async ( {page, editorPage} ) => {
       const article = {
         title: 't'.repeat(101),
         about: 'Title',
@@ -196,8 +185,7 @@ test.describe('Articles', () => {
   });
 
   test.describe('signed-out user', () => {
-    test('should not be able to publish article logged out', async ( {page} ) => {
-      const editorPage = new EditorPage(page);
+    test('should not be able to publish article logged out', async ( {page, editorPage} ) => {
       const article = {
         title: faker.lorem.sentence( { min: 2, max: 3 }),
         about: 'Logged out',
@@ -215,8 +203,7 @@ test.describe('Articles', () => {
   });
 
   test.describe('server error', () => {
-    test('keeps the draft and allows retry when publish returns 500', async ({ page }) => {
-      const editorPage = new EditorPage(page);
+    test('keeps the draft and allows retry when publish returns 500', async ({ page, editorPage }) => {
       const article = {
         title: faker.lorem.sentence({ min: 2, max: 3 }),
         about: 'Server error',
@@ -242,8 +229,7 @@ test.describe('Articles', () => {
       await expect(page.getByRole('heading', { name: article.title, level: 1 })).toBeVisible();
     });
 
-    test('keeps the draft and allows retry when update returns 500', async ({ page }) => {
-      const editorPage = new EditorPage(page);
+    test('keeps the draft and allows retry when update returns 500', async ({ page, editorPage }) => {
       const article = await createArticle(page);
       const updatedArticle = {
         title: faker.lorem.sentence({ min: 2, max: 3 }),
@@ -270,8 +256,7 @@ test.describe('Articles', () => {
   });
 
   test.describe('slow network', () => {
-    test('disables Publish Article button while the article POST request is in flight', async ({ page }) => {
-      const editorPage = new EditorPage(page);
+    test('disables Publish Article button while the article POST request is in flight', async ({ page, editorPage }) => {
       const article = {
         title: faker.lorem.sentence({ min: 2, max: 3 }),
         about: 'Slow network',

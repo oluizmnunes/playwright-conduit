@@ -2,8 +2,6 @@ import { test, expect } from '@playwright/test';
 import { faker } from '@faker-js/faker';
 import { createLoginUser, ensureUser } from '../../helpers/ensure-user';
 
-const apiUrl = 'https://api.realworld.show/api';
-
 test.describe('API - Articles', () => {
   test('another user cannot update or delete an article', async ({ playwright }) => {
     const authorRequest = await playwright.request.newContext({
@@ -21,7 +19,7 @@ test.describe('API - Articles', () => {
 
       const title = faker.lorem.sentence( { min: 2, max: 3 } );
       const created = await test.step('author creates an article', async () => {
-        const createResponse = await authorRequest.post(`${apiUrl}/articles`, {
+        const createResponse = await authorRequest.post('articles', {
           headers: authorAuth,
           data: {
             article: {
@@ -43,7 +41,7 @@ test.describe('API - Articles', () => {
       const otherAuth = { Authorization: `Token ${otherToken}` };
 
       await test.step('another user cannot update the article', async () => {
-        const updateResponse = await otherRequest.put(`${apiUrl}/articles/${created.slug}`, {
+        const updateResponse = await otherRequest.put(`articles/${created.slug}`, {
           headers: otherAuth,
           data: {
             article: { title: `${title} updated` },
@@ -53,21 +51,21 @@ test.describe('API - Articles', () => {
       });
 
       await test.step('another user cannot delete the article', async () => {
-        const deleteResponse = await otherRequest.delete(`${apiUrl}/articles/${created.slug}`, {
+        const deleteResponse = await otherRequest.delete(`articles/${created.slug}`, {
           headers: otherAuth,
         });
         expect(deleteResponse.status()).toBe(404);
       });
 
       await test.step('author still gets the original article', async () => {
-        const getResponse = await authorRequest.get(`${apiUrl}/articles/${created.slug}`, { headers: authorAuth });
+        const getResponse = await authorRequest.get(`articles/${created.slug}`, { headers: authorAuth });
         expect(getResponse.status()).toBe(200);
         const fetched = (await getResponse.json()).article;
         expect(fetched.title).toBe(title);
       });
 
       await test.step('author deletes the article', async () => {
-        await authorRequest.delete(`${apiUrl}/articles/${created.slug}`, { headers: authorAuth });
+        await authorRequest.delete(`/api/articles/${created.slug}`, { headers: authorAuth });
       });
     } finally {
       await authorRequest.dispose();

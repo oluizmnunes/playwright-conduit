@@ -69,8 +69,10 @@ export default defineConfig({
     {
       name: "api",
       testDir: "./tests/api",
-      // A login on the shared API connection replaces the previous token.
-      // Run after the guest sign-in, and one test at a time.
+      use: {
+        baseURL: "https://api.realworld.show/api/",
+        extraHTTPHeaders: { Connection: "close" },
+      },
       workers: 1,
       dependencies: ["chromium-guest"],
     }

@@ -1,8 +1,6 @@
 # RealWorld (Conduit) – Playwright + TypeScript
 
-> 🚧 **Work in progress.** Auth, articles, and the critical API checks are in place. A comment posted through the UI is still to be added.
-
-E2E and API tests for the [RealWorld demo app](https://demo.realworld.show/) and its [API](https://node-express-conduit.appspot.com/).
+E2E and API tests for the [RealWorld demo app](https://demo.realworld.show/) and its [API](https://api.realworld.show/api). The API contract is on [Swagger UI](https://api.realworld.show/docs).
 
 ## Scope
 
@@ -10,8 +8,8 @@ E2E and API tests for the [RealWorld demo app](https://demo.realworld.show/) and
 |------|------|--------|
 | Auth | UI | Done |
 | Articles | UI | Done |
-| Comments | UI | In progress |
-| API | API | In progress |
+| Comments | API | Done |
+| API | API | Done |
 
 ## Reports
 

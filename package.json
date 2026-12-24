@@ -2,7 +2,11 @@
   "name": "playwright-conduit",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {},
+"scripts": {
+  "test": "playwright test",
+  "test:headed": "playwright test --headed",
+  "report": "playwright show-report"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/oluizmnunes/playwright-conduit.git"

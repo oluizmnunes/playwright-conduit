@@ -4,12 +4,11 @@ E2E and API tests for the [RealWorld demo app](https://demo.realworld.show/) and
 
 ## Scope
 
-| Area | Type | Status |
-|------|------|--------|
-| Auth | UI | Done |
-| Articles | UI | Done |
-| Comments | API | Done |
-| API | API | Done |
+| Area | Type |
+|------|------|
+| Auth | UI |
+| Articles | UI and API |
+| Comments | API |
 
 ## Reports
 
@@ -71,4 +70,12 @@ npx playwright install chromium
 npx playwright test
 npx playwright test --headed               # watch the browser
 npx playwright show-report                 # last HTML report
+```
+
+The same commands are available as npm scripts:
+
+```bash
+npm test
+npm run test:headed
+npm run report
 ```
